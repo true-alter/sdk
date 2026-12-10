@@ -52,11 +52,9 @@ with its own handle, transact across the ~alter rails with:
 ## How to run (reference only, do NOT broadcast)
 
 ```sh
-cd packages/alter-identity
-
 # Build the SDK once so the examples can import compiled outputs.
-# (The examples import `../../src/*.ts` directly in this reference
-# flow, so `tsc --noEmit` is enough — `npm run build` not required.)
+# The examples import `../../src/*.ts` directly, and `tsc --noEmit`
+# is enough. `npm run build` is not required.
 npm run typecheck
 
 # Generate ephemeral test keys (never commit). Skip if you've already
