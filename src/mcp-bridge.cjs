@@ -51,7 +51,7 @@ function versionHash() {
 // is keyed off the member API key + signing key: NOT the access JWT: so a
 // returning member keeps working until the API key itself expires, even after
 // the short-lived access/refresh tokens lapse. Envelope contract mirrors
-// ~Alter's server-side per-invocation signature verifier and src/signing.ts
+// ~alter's server-side per-invocation signature verifier and src/signing.ts
 // exactly.
 
 function b64url(buf) {

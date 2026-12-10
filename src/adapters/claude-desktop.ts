@@ -91,7 +91,7 @@ export function generateClaudeDesktopConfig(
     command,
     args,
     env,
-    description: '~Alter Identity - psychometric identity field for AI agents',
+    description: '~alter Identity - psychometric identity field for AI agents',
   };
 
   return { mcpServers: { [serverName]: entry } };

@@ -1,14 +1,14 @@
 /**
- * @truealter/sdk: ~Alter Identity SDK
+ * @truealter/sdk: ~alter Identity SDK
  *
  * Query the continuous identity field from any JavaScript/TypeScript
- * environment. Wraps the publicly advertised ~Alter MCP tools at
+ * environment. Wraps the publicly advertised ~alter MCP tools at
  * `https://mcp.truealter.com/api/v1/mcp` (38 free L0 + 9 premium L1-L5 =
  * 47 total). The live counts are in `ADVERTISED_TOOL_COUNTS` (pricing.generated).
  * First-class TypeScript types, x402 micropayment support, and ES256
  * provenance verification.
  *
- * The ~Alter endpoint discovery anchor is `truealter.com`: see
+ * The ~alter endpoint discovery anchor is `truealter.com`: see
  * `discover()` for the cascade. The default MCP wire endpoint is
  * `https://mcp.truealter.com/api/v1/mcp`; the bare host
  * `https://mcp.truealter.com` is the branded discovery surface and
@@ -114,6 +114,18 @@ export {
   type PaymentEnvelope,
 } from './errors.js';
 
+// Server-side check for "Sign in with ~alter"
+export {
+  SIGN_IN_ISSUER,
+  SIGN_IN_JWKS_URL,
+  clearSignInKeyCache,
+  verifySignIn,
+  type SignInClaims,
+  type SignInJwk,
+  type SignInKeySet,
+  type VerifySignInOptions,
+} from './sign-in.js';
+
 // Client version-floor preflight
 export {
   BelowFloorError,
@@ -141,7 +153,7 @@ export { generateGenericMcpConfig } from './adapters/generic-mcp.js';
 export type { McpServerConfig } from './adapters/generic-mcp.js';
 export type { ClaudeDesktopConfig, ClaudeDesktopServerConfig, GenerateClaudeDesktopOptions } from './adapters/claude-desktop.js';
 
-// Wire: auto-install ~Alter into detected MCP clients
+// Wire: auto-install ~alter into detected MCP clients
 export {
   wire,
   unwire,

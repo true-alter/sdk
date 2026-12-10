@@ -1,7 +1,7 @@
 /**
  * @truealter/sdk: MCP tool type definitions
  *
- * Auto-derived from ~Alter's live MCP tool registry and x402 pricing surface
+ * Auto-derived from ~alter's live MCP tool registry and x402 pricing surface
  * (the advertised free/premium tool sets, per-invocation tiers, pricing, and
  * blast-radius classification).
  *
@@ -17,13 +17,13 @@
 // Common types
 // =============================================================================
 
-/** ~Alter engagement levels (depth of identity binding) */
+/** ~alter engagement levels (depth of identity binding) */
 export type EngagementLevel = "L1" | "L2" | "L3" | "L4";
 
-/** Match quality tiers: never numeric scores per ~Alter policy */
+/** Match quality tiers: never numeric scores per ~alter policy */
 export type MatchTier = "exceptional" | "strong" | "moderate" | "developing";
 
-/** ~Alter identity archetype label (one of 12, free-form for now) */
+/** ~alter identity archetype label (one of 12, free-form for now) */
 export type Archetype = string;
 
 /**
@@ -39,7 +39,7 @@ export interface ProvenanceToken {
 
 /** MCP `_meta` payload returned alongside tool results */
 export interface MCPMeta {
-  /** ~Alter tool tier (0 = free, 1-5 = premium) */
+  /** ~alter tool tier (0 = free, 1-5 = premium) */
   tier?: number;
   /** Cost paid in USD for this invocation */
   cost_usd?: number;
@@ -91,6 +91,30 @@ export interface AlterResolveHandleInput {
   query: string;
 }
 
+/**
+ * A member's ~handle page as projected onto one of her proven sites:
+ * only the parts she switched on for that site carry values. A miss
+ * (unknown handle, site not hers, nothing switched on) has the same keys,
+ * `handle_exists: false`, empty values, `site: null` and note "Not known.".
+ */
+export interface HandleProjection {
+  handle_exists: boolean;
+  accounts: unknown[];
+  offers: unknown[];
+  contact_email: string | null;
+  words: string | null;
+  picture: unknown;
+  presence: unknown;
+  joined: unknown;
+  collectives: unknown[];
+  vouches: unknown[];
+  work_pictures: unknown[];
+  /** Her published site words, keyed by place; hidden blocks are dropped by the server. */
+  site_words: Record<string, { text?: string; hidden?: boolean }> | null;
+  site: string | null;
+  note: string;
+}
+
 /** (free) alter_resolve_handle: output */
 export interface AlterResolveHandleOutput {
   ok: boolean;
@@ -102,7 +126,7 @@ export interface AlterResolveHandleOutput {
   query?: string;
 }
 
-/** (free) list_archetypes: List all 12 ~Alter identity archetypes */
+/** (free) list_archetypes: List all 12 ~alter identity archetypes */
 export interface ListArchetypesInput {}
 
 /** (free) list_archetypes: output */
@@ -115,7 +139,7 @@ export interface ListArchetypesOutput {
   }>;
 }
 
-/** (free) verify_identity: Verify a person is registered with ~Alter and validate optional claims */
+/** (free) verify_identity: Verify a person is registered with ~alter and validate optional claims */
 export interface VerifyIdentityInput {
   member_id: string;
   email?: string;
@@ -137,7 +161,7 @@ export interface VerifyIdentityOutput {
   claim_results?: Record<string, boolean>;
 }
 
-/** (free) invite_to_alter: Get a URL where a person begins ~Alter Discovery, which is inferred from
+/** (free) initiate_assessment: Get a URL where a person begins ~alter Discovery, which is inferred from
  *  what they already do and is not an assessment they complete. The TOOL NAME is a wire identifier and
  *  is not renamed here, because that is an API break rather than a copy fix. */
 export interface InitiateAssessmentInput {
@@ -245,7 +269,7 @@ export interface GetIdentityEarningsOutput {
   unique_orgs: number;
 }
 
-/** (free) get_network_stats: Get aggregate ~Alter network statistics */
+/** (free) get_network_stats: Get aggregate ~alter network statistics */
 export interface GetNetworkStatsInput {}
 
 /** (free) get_network_stats: output */
@@ -515,7 +539,7 @@ export interface QueryGraphSimilarityOutput {
 
 // -----------------------------------------------------------------------------
 // Advertised tools added to the SDK type surface (mirror PUBLIC_ADVERTISED_TOOLS).
-// Input shapes match each tool's inputSchema in ~Alter's live MCP tool registry.
+// Input shapes match each tool's inputSchema in ~alter's live MCP tool registry.
 // Output shapes assert the stable wire fields plus an index signature, since
 // the MCP handlers return a superset that is not contract-frozen.
 // -----------------------------------------------------------------------------
@@ -711,6 +735,7 @@ export const FREE_TOOL_NAMES = [
   "submit_plugin",
   "get_identity_earnings",
   "get_network_stats",
+  "ask_alter",
   "get_identity_trust_score",
   "get_privacy_budget",
   "dispute_attestation",
@@ -831,7 +856,7 @@ export interface ToolOutputs {
 
 // =============================================================================
 // Tool tier / cost / blast-radius registries
-// Source of truth: ~Alter's live MCP pricing surface.
+// Source of truth: ~alter's live MCP pricing surface.
 // =============================================================================
 
 /**
@@ -847,7 +872,6 @@ export const TOOL_TIERS: Record<ToolName, number> = {
   verify_identity: 0,
   register_autonomous_challenge: 0,
   register_autonomous: 0,
-  invite_to_alter: 0,
   alter_presence_read: 0,
   alter_resolve_by_key: 0,
   get_engagement_level: 0,
@@ -881,6 +905,8 @@ export const TOOL_TIERS: Record<ToolName, number> = {
   // never what they cost: a keyed caller browses and submits for nothing.
   list_plugins: 0,
   submit_plugin: 0,
+  invite_to_alter: 0,
+  ask_alter: 0,
   // L1
   poll_requirement_matches: 1,
   get_trait_snapshot: 1,
@@ -912,7 +938,6 @@ export const TOOL_COSTS: Record<ToolName, number> = {
   verify_identity: 0,
   register_autonomous_challenge: 0,
   register_autonomous: 0,
-  invite_to_alter: 0,
   alter_presence_read: 0,
   alter_resolve_by_key: 0,
   get_engagement_level: 0,
@@ -944,6 +969,8 @@ export const TOOL_COSTS: Record<ToolName, number> = {
   // Community plugin directory, free at the tier and free at the till.
   list_plugins: 0,
   submit_plugin: 0,
+  invite_to_alter: 0,
+  ask_alter: 0,
   // L1 ($0.01)
   poll_requirement_matches: 0.01,
   get_trait_snapshot: 0.01,
@@ -973,7 +1000,6 @@ export const TOOL_BLAST_RADIUS: Record<ToolName, "low" | "medium" | "high"> = {
   list_archetypes: "low",
   verify_identity: "low",
   register_autonomous_challenge: "low",
-  invite_to_alter: "low",
   alter_presence_read: "low",
   alter_resolve_by_key: "low",
   get_engagement_level: "low",
@@ -992,8 +1018,10 @@ export const TOOL_BLAST_RADIUS: Record<ToolName, "low" | "medium" | "high"> = {
   describe_traits: "low",
   describe_competencies: "low",
   list_plugins: "low",
+  ask_alter: "low",
   // Medium: writes data or searches
   submit_plugin: "medium",
+  invite_to_alter: "medium",
   search_identities: "medium",
   get_profile: "medium",
   query_matches: "medium",

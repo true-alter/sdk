@@ -27,7 +27,7 @@
  * corresponding public key (SPKI PEM) in {@link KNOWN_FLOOR_PUBLIC_KEYS},
  * keyed by `key_id`. No signing secret ships in the client: this is
  * asymmetric: the public key cannot forge signatures. MUST stay
- * byte-compatible with the ~Alter backend floor-signing implementation
+ * byte-compatible with the ~alter backend floor-signing implementation
  * and the canonical TypeScript CLI client:
  *   - Algorithm: Ed25519 (RFC 8032). Deterministic: same key + payload
  *     always yields the same signature.
@@ -81,7 +81,7 @@ const FETCH_TIMEOUT_MS = 4000;
 /**
  * Compute the 8-char `key_id` for an Ed25519 public key (SPKI PEM).
  *
- * Matches the backend `key_id_for_public_key(pub)` in the ~Alter
+ * Matches the backend `key_id_for_public_key(pub)` in the ~alter
  * backend floor-signing implementation:
  *   raw = pub.public_bytes(Encoding.Raw, PublicFormat.Raw)  # 32 bytes
  *   sha256(raw).hexdigest()[:8]
@@ -496,7 +496,7 @@ function parseSemver(v: string): [number, number, number, string | null] {
  * canonical JSON of `{ floors, served_at }`: `signature` + `key_id` +
  * `cache_ttl_seconds` are excluded from the signed bytes.
  *
- * MUST stay byte-compatible with the ~Alter backend floor-signing implementation:
+ * MUST stay byte-compatible with the ~alter backend floor-signing implementation:
  *   - Algorithm: Ed25519 (RFC 8032). Deterministic: same key + payload = same sig.
  *   - Payload: `canonicalJson({floors, served_at})`: sorted-keys + compact.
  *   - `key_id`: first 8 hex chars of SHA-256(raw 32-byte Ed25519 public key).

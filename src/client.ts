@@ -1,5 +1,5 @@
 /**
- * AlterClient: high-level typed wrapper around the ~Alter MCP server.
+ * AlterClient: high-level typed wrapper around the ~alter MCP server.
  *
  * This is the entry point most consumers will use. It bundles
  * {@link MCPClient}, {@link X402Client}, discovery, and provenance
@@ -26,6 +26,7 @@ import {
 } from './provenance.js';
 import { X402Client } from './x402.js';
 import type {
+  HandleProjection,
   AlterResolveHandleInput,
   AssessTraitsInput,
   BeginGoldenThreadInput,
@@ -67,7 +68,7 @@ export const MEMBER_BRIDGE_ENDPOINT = 'https://api.truealter.com/api/v1/mcp';
 
 export const DEFAULT_DOMAIN = 'truealter.com';
 
-// Canonical ~Alter API host used only as the last-resort trust anchor when no
+// Canonical ~alter API host used only as the last-resort trust anchor when no
 // endpoint is configured and no JWKS override is supplied.
 const CANONICAL_API_BASE = 'https://api.truealter.com';
 const JWKS_WELL_KNOWN_PATH = '/.well-known/alter-keys.json';
@@ -145,7 +146,7 @@ export interface AlterClientOptions extends Omit<MCPClientOptions, 'x402'> {
    * field on a provenance envelope. Defaults to
    * {@link DEFAULT_VERIFY_AT_ALLOWLIST} (`api.truealter.com`,
    * `mcp.truealter.com`). Passing a list here *replaces* the default:
-   * include the ~Alter canonicals if you still want them accepted.
+   * include the ~alter canonicals if you still want them accepted.
    *
    * A hostile MCP server can otherwise point `verify_at` at an
    * attacker-controlled JWKS and pass ES256 verification with its own
@@ -260,7 +261,33 @@ export class AlterClient {
     return this.mcp.callTool('alter_resolve_handle', payload as unknown as Record<string, unknown>);
   }
 
-  /** Verify a person is registered with ~Alter (handle or id). */
+  /**
+   * Read the parts of a ~handle's page that its owner switched on for one
+   * proven site. Unauthenticated: no credentials and no auth header are sent.
+   * A miss is a normal result (`handle_exists: false`), never a throw.
+   */
+  async readHandleProjection(handle: string, site: string): Promise<HandleProjection> {
+    const base = (
+      this.options.apiBase ??
+      (typeof process !== 'undefined' ? process.env?.ALTER_API : undefined) ??
+      CANONICAL_API_BASE
+    ).replace(/\/+$/, '');
+    const url =
+      `${base}/api/v1/identity/projection` +
+      `?handle=${encodeURIComponent(handle)}&site=${encodeURIComponent(site)}`;
+    const resp = await (this.options.fetch ?? fetch)(url, {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+      credentials: 'omit',
+    });
+    // Every miss is a 200 with the same keys; any other status is a real fault.
+    if (!resp.ok) {
+      throw new Error(`readHandleProjection: HTTP ${resp.status}`);
+    }
+    return (await resp.json()) as HandleProjection;
+  }
+
+  /** Verify a person is registered with ~alter (handle or id). */
   async verify(handleOrId: string, claims?: VerifyIdentityInput['claims']): Promise<MCPCallToolResult> {
     const args: VerifyIdentityInput = handleOrId.includes('@')
       ? { member_id: '', email: handleOrId }
@@ -272,12 +299,12 @@ export class AlterClient {
     return this.mcp.callTool('verify_identity', args as unknown as Record<string, unknown>);
   }
 
-  /** List the 12 ~Alter identity archetypes. */
+  /** List the 12 ~alter identity archetypes. */
   async listArchetypes(): Promise<MCPCallToolResult> {
     return this.mcp.callTool('list_archetypes', {});
   }
 
-  /** Aggregate ~Alter network statistics. */
+  /** Aggregate ~alter network statistics. */
   async getNetworkStats(): Promise<MCPCallToolResult> {
     return this.mcp.callTool('get_network_stats', {});
   }
@@ -407,7 +434,7 @@ export class AlterClient {
   // ── Alter-to-Alter Messaging ─────────────────────────────────────────
   // Cross-handle direct messages between authenticated tilde
   // handles. Default closed: recipient must have granted the sender via
-  // alter_message_grant. Spec: the ~Alter Alter-to-Alter Messaging spec.
+  // alter_message_grant. Spec: the ~alter Alter-to-Alter Messaging spec.
 
   /** Send a direct message to another tilde handle. */
   async messageSend(args: {
@@ -489,7 +516,7 @@ export class AlterClient {
   }
 
   /**
-   * Fetch the published JWKS for ~Alter's signing key (cached 5 min).
+   * Fetch the published JWKS for ~alter's signing key (cached 5 min).
    *
    * The JWKS URL is derived from the configured API surface
    * ({@link resolveJwksUrl}: explicit `jwksUrl` > `apiBase` > `ALTER_API` >

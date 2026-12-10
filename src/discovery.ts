@@ -14,6 +14,7 @@
  */
 
 import { AlterDiscoveryError, AlterNetworkError } from './errors.js';
+import { readMcpRecords, type McpEndpoint } from './mcp-record.js';
 
 export interface DiscoveryResult {
   /** Resolved MCP endpoint URL. */
@@ -46,7 +47,7 @@ export interface DiscoveryOptions {
 const _cache = new Map<string, DiscoveryResult>();
 
 /**
- * Resolve the ~Alter MCP endpoint for `domain`.
+ * Resolve the ~alter MCP endpoint for `domain`.
  *
  * Order: cache -> DNS TXT -> mcp.json -> alter.json. Throws
  * {@link AlterDiscoveryError} if every step fails.
@@ -64,12 +65,13 @@ export async function discover(domain: string, opts: DiscoveryOptions = {}): Pro
     try {
       const dnsHit = await tryDns(host);
       if (dnsHit) {
-        const parsed = validateDiscoveredUrl(dnsHit, 'dns');
+        const parsed = validateDiscoveredUrl(dnsHit.url, 'dns');
         const result: DiscoveryResult = {
           url: parsed.toString().replace(/\/$/, ''),
           transport: 'streamable-http',
           source: 'dns',
         };
+        if (dnsHit.pk) result.publicKey = dnsHit.pk;
         if (cache) _cache.set(host, result);
         return result;
       }
@@ -157,7 +159,7 @@ function validateDiscoveredUrl(url: string, source: string): URL {
   return parsed;
 }
 
-async function tryDns(host: string): Promise<string | null> {
+async function tryDns(host: string): Promise<McpEndpoint | null> {
   // DNS lookups only work where `node:dns` is available. We import lazily
   // so the module stays tree-shakeable in the browser.
   let resolveTxt: (name: string) => Promise<string[][]>;
@@ -178,23 +180,11 @@ async function tryDns(host: string): Promise<string | null> {
     throw err;
   }
 
-  for (const chunks of records) {
-    const joined = chunks.join('');
-    const parsed = parseDnsTxt(joined);
-    if (parsed.mcp) return parsed.mcp;
-  }
-  return null;
-}
-
-function parseDnsTxt(record: string): Record<string, string> {
-  // Records are key=value pairs separated by whitespace or semicolons.
-  const out: Record<string, string> = {};
-  for (const part of record.split(/[;\s]+/)) {
-    const [k, ...rest] = part.split('=');
-    if (!k || rest.length === 0) continue;
-    out[k.toLowerCase()] = rest.join('=');
-  }
-  return out;
+  // draft-11 section 5: per-string fields for a txtvers=1 record, the
+  // concatenated v=mcp1 form only where no Discovery Record exists, endpoints
+  // in priority order. This client speaks streamable-http only.
+  const { endpoints } = readMcpRecords(records);
+  return endpoints.find((e) => e.transport === 'streamable-http') ?? null;
 }
 
 async function tryWellKnown(

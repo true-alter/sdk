@@ -1,7 +1,7 @@
 /**
  * Public `wire` / `unwire` entry points.
  *
- * `wire()` probes for installed MCP clients, merges the ~Alter entry
+ * `wire()` probes for installed MCP clients, merges the ~alter entry
  * into each client's config (via atomic JSON merge or CLI handoff),
  * writes a `wire-state.json` provenance artefact, and returns a
  * structured report. `unwire()` reads that artefact and reverses
@@ -433,7 +433,7 @@ export function redactSecret(text: string, secret: string | undefined): string {
 }
 
 /**
- * Build the `claude mcp add ...` argv for the ~Alter server.
+ * Build the `claude mcp add ...` argv for the ~alter server.
  *
  * `subprocessArgv` is the already-resolved stdio command Claude Code runs
  * after the `--` terminator: `['node', <launcher>, 'mcp-bridge']` for the
@@ -490,7 +490,7 @@ function wireClaudeCode(args: {
 }): WireTarget {
   const cmd = 'claude';
 
-  // The ~Alter MCP endpoint is POST-only (no StreamableHTTP SSE support).
+  // The ~alter MCP endpoint is POST-only (no StreamableHTTP SSE support).
   // Claude Code's HTTP transport sends GET first, which 404s. Use a
   // stdio bridge that proxies JSON-RPC with full auth header injection.
   //
@@ -587,7 +587,7 @@ function wireClaudeCode(args: {
 }
 
 /**
- * Remove the ~Alter entry Claude Code's CLI wrote. A per-adapter row in
+ * Remove the ~alter entry Claude Code's CLI wrote. A per-adapter row in
  * `CLI_HANDOFFS`, exactly like `wire` and `probe`, rather than a branch
  * in `unwire()` keyed on a client id.
  */
@@ -607,7 +607,7 @@ function removeClaudeCode(): CliRemoveResult {
 }
 
 /**
- * Build the `codex mcp add ...` argv for the ~Alter server.
+ * Build the `codex mcp add ...` argv for the ~alter server.
  *
  * Codex's `add` subcommand takes `--url` for a streamable-HTTP entry and,
  * for a credential, only `--bearer-token-env-var <NAME>`: it has no
@@ -667,7 +667,7 @@ function wireCodexCli(args: CliHandoffArgs): WireTarget {
 }
 
 /**
- * Remove the ~Alter entry Codex CLI's `mcp add` wrote. Unlike Claude
+ * Remove the ~alter entry Codex CLI's `mcp add` wrote. Unlike Claude
  * Code's `mcp remove`, Codex's takes no `--scope` flag.
  */
 function removeCodexCli(): CliRemoveResult {
@@ -700,7 +700,7 @@ function resolveBridgeScript(): string | null {
   // the dist root and the bridge sits in its `bin` subdir. Check that first:
   // without it resolveBridgeScript returned null and wireClaudeCode silently
   // fell through to the HTTP-transport branch (a GET-first transport the
-  // POST-only ~Alter endpoint cannot serve), the real "Failed to connect" path.
+  // POST-only ~alter endpoint cannot serve), the real "Failed to connect" path.
   const distBinBridge = join(here, 'bin', 'mcp-bridge.js');
   if (existsSync(distBinBridge)) return distBinBridge;
 

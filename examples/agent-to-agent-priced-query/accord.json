@@ -41,7 +41,7 @@
     "facilitator_bps": 500,
     "alter_bps": 1500,
     "cooperative_bps": 500,
-    "note": "75/5/15/5 = 10000 bps. A flow with no member has no payee for the 7500 bps member share; this example leaves it unallocated and a production flow resolves it before settlement."
+    "note": "75/15/5/5 = 10000 bps. A flow with no member has no payee for the 7500 bps member share; this example leaves it unallocated and a production flow resolves it before settlement."
   },
   "revocation": {
     "mode": "immediate",

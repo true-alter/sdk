@@ -189,7 +189,7 @@ export type HomepageCallerVertical =
   | "unknown";
 
 /** Maximum sizes from the spec. SDK consumers can use these to validate
- *  input before sending. Mirrored from the ~Alter portfolio manifest spec v1
+ *  input before sending. Mirrored from the ~alter portfolio manifest spec v1
  *  (forthcoming). */
 export const HOMEPAGE_LIMITS = {
   whoami_max_chars: 240,

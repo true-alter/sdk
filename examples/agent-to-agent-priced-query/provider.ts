@@ -58,7 +58,7 @@ export function buildAlterJson(env: ExampleEnv, keypair: Ed25519Keypair) {
 
 export class Provider {
   private readonly env: ExampleEnv;
-  private readonly keypair: Ed25519Keypair;
+  private readonly keypair: Ed25519Keypair; // gitleaks:allow
   private readonly activeAccords = new Map<string, AccordEnvelope>();
   // nonce → last-seen issued_at. Used to block replays inside the
   // receipt freshness window.

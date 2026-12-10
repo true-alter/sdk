@@ -1,8 +1,8 @@
 /**
  * @truealter/sdk: theme pack types
  *
- * Wire-format types for ~Alter theme packs and `themes.lock` composition
- * manifests. The full specification lives in the ~Alter theme pack spec v1.
+ * Wire-format types for ~alter theme packs and `themes.lock` composition
+ * manifests. The full specification lives in the ~alter theme pack spec v1.
  *
  * These types describe the on-the-wire shape of theme manifests as they
  * are produced by `alter theme install`, persisted to `themes.lock`,
@@ -49,9 +49,9 @@ export interface ThemeMeta {
   author: string;
   /** ≤ 240 characters after NFC. */
   description: string;
-  /** OPTIONAL: surfaced by curated resolvers; not rendered by ~Alter. */
+  /** OPTIONAL: surfaced by curated resolvers; not rendered by ~alter. */
   repo?: string;
-  /** OPTIONAL: surfaced by curated resolvers; not rendered by ~Alter. */
+  /** OPTIONAL: surfaced by curated resolvers; not rendered by ~alter. */
   docs_url?: string;
 }
 
@@ -153,7 +153,7 @@ export interface ThemeLockEntry {
 
 /**
  * The user-side composition manifest. This is the publishable artefact
- *: what someone shares when they say "here is my ~Alter".
+ *: what someone shares when they say "here is my ~alter".
  *
  * Re-applying the same lockfile against the same renderer version MUST
  * produce a bit-identical render, modulo the `attunement_glyph` field
@@ -211,7 +211,7 @@ export interface ThemeShareOutput {
 // Constants
 // =============================================================================
 
-/** v1 schema constants. Mirror the ~Alter theme pack spec v1. */
+/** v1 schema constants. Mirror the ~alter theme pack spec v1. */
 export const THEME_LIMITS = {
   meta_name_pattern: /^[a-z][a-z0-9-]{0,63}$/,
   meta_description_max_chars: 240,

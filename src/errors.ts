@@ -1,5 +1,5 @@
 /**
- * Typed error hierarchy for the ~Alter Identity SDK.
+ * Typed error hierarchy for the ~alter Identity SDK.
  *
  * Every error thrown by the SDK is an instance of {@link AlterError}, with
  * a discriminated `code` field for programmatic handling. Network failures,

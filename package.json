@@ -1,7 +1,7 @@
 {
   "name": "@truealter/sdk",
-  "version": "0.5.16",
-  "description": "~Alter Identity SDK: verify a human is known, read inferred traits, register an agent identity, from any JavaScript or TypeScript environment",
+  "version": "0.5.17",
+  "description": "~alter Identity SDK: verify a human is known, read inferred traits, register an agent identity, from any JavaScript or TypeScript environment",
   "license": "Apache-2.0",
   "author": "Alter Meridian Pty Ltd <hey@truealter.com>",
   "type": "module",
@@ -28,7 +28,7 @@
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
-    "test": "vitest run",
+    "test": "vitest run --configLoader runner",
     "test:watch": "vitest",
     "lint": "eslint src/",
     "typecheck": "tsc --noEmit"

@@ -5,7 +5,16 @@ All notable changes to `@truealter/sdk` (formerly `@alter/identity`, renamed 202
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.5.17] - 2026-12-04
+
+### Changed
+
+- **Provenance checks now accept both names ~alter signs under.** `verifyProvenance` passes a token whose issuer is the old name, `did:alter:platform`, and a token whose issuer is ~alter's handle, written `did:alter:%7Ealter` or `did:alter:~alter`. The server will start signing under the handle in a later change. This version goes out first, and a check built on it keeps passing across the move. `ALTER_PLATFORM_ISS` now holds the handle form and `ALTER_PLATFORM_ISS_LEGACY` holds the old name. Passing your own `expectedIss` still matches that one value only.
+
+### Added
+
+- `verifySignIn(idToken, { clientId, nonce })` checks a "Sign in with ~alter" ID token on your server. It checks the RS256 signature against the keys ~alter publishes, then the issuer, the audience, the expiry, the issue time and, when you pass one, the nonce. A token ~alter signed for any other purpose is refused because only a sign-in ID token passes. The issuer and the key address are fixed and cannot be set by a caller. `SIGN_IN_ISSUER`, `SIGN_IN_JWKS_URL`, `clearSignInKeyCache` and the `SignInClaims`, `SignInJwk`, `SignInKeySet` and `VerifySignInOptions` types are exported beside it.
+- `AlterClient.readHandleProjection(handle, site)` reads the parts of a ~handle's page its owner switched on for one proven site, unauthenticated, and returns the `HandleProjection` type; an unknown handle or site is a normal result with `handle_exists: false`.
 
 ## [0.5.16] - 2026-11-05
 
@@ -131,12 +140,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **The published README is now the uplifted listing README.** npm renders the
-  README as the package's landing page, and the copy the publish path reads
-  (`packages/alter-identity/README.md`) was a spec sheet opening on transport
-  and wire-protocol detail, while the uplifted README written for readers sat
-  on `true-alter/sdk` main and reached npm at no point, because the export
-  curates from this directory rather than from that branch. The two are now
-  the same document.
+  README as the package's landing page. The published copy was a spec sheet
+  opening on transport and wire-protocol detail, and the README written for
+  readers sat on `true-alter/sdk` main without ever reaching npm. The two are
+  now the same document.
 - **The masthead image resolves on npm.** It was a relative path to
   `docs/alter-mark.svg`, which the `files` whitelist has never shipped, so the
   top of the npm listing rendered as a broken image. It is now the absolute

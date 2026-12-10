@@ -1,5 +1,5 @@
 /**
- * GENERATED: DO NOT EDIT BY HAND. The SDK's compiled mirror of ~Alter's live
+ * GENERATED: DO NOT EDIT BY HAND. The SDK's compiled mirror of ~alter's live
  * MCP pricing surface: advertised tool counts, per-invocation tiers, and
  * per-invocation pricing.
  *
@@ -13,7 +13,7 @@
 
 // =============================================================================
 // Tool tier mapping (L0=free, L1-L5=paid)
-// Source: TOOL_TIERS in ~Alter's live MCP pricing surface.
+// Source: TOOL_TIERS in ~alter's live MCP pricing surface.
 // =============================================================================
 
 /** Tool tier per invocation (0=free / L0, 1=L1, 2=L2, 3=L3, 4=L4, 5=L5). */
@@ -22,6 +22,7 @@ export const GENERATED_TOOL_TIERS: Record<string, number> = {
   alter_presence_read: 0,
   alter_resolve_by_key: 0,
   alter_resolve_handle: 0,
+  ask_alter: 0,
   begin_golden_thread: 0,
   cancel_requirement: 0,
   check_assessment_status: 0,
@@ -88,7 +89,7 @@ export const GENERATED_TOOL_TIERS: Record<string, number> = {
 
 // =============================================================================
 // Tool pricing (USD per invocation)
-// Source: TOOL_PRICING in ~Alter's live MCP pricing surface.
+// Source: TOOL_PRICING in ~alter's live MCP pricing surface.
 // Free (L0) tools have price 0.
 // =============================================================================
 
@@ -155,7 +156,7 @@ export const TIER_PRICES: Record<string, number> = {
 
 // =============================================================================
 // Advertised tool counts
-// Source: PUBLIC_ADVERTISED_TOOLS in ~Alter's live MCP tool registry
+// Source: PUBLIC_ADVERTISED_TOOLS in ~alter's live MCP tool registry
 //         canonical-facts.json public_advertised block
 // These are the counts shipped on .well-known/mcp.json and canonical-facts.json.
 // =============================================================================
@@ -169,17 +170,17 @@ export const ADVERTISED_TOOL_COUNTS = {
    * far smaller (the intersection of PUBLIC_TOOLS and the ops-configured
    * mcp_public_tools).
    */
-  free: 38,
+  free: 39,
   /** Premium (L1-L5) tools requiring x402 payment. */
   premium: 10,
   /** Messaging tools (member-self-only; excluded from external advertisement). */
   messaging: 0,
   /** Total publicly advertised (free + premium). */
-  total: 48,
+  total: 49,
 } as const;
 
 // =============================================================================
-// Revenue split (75/5/15/5)
+// Revenue split (75/15/5/5)
 // Source: canonical-facts.json pricing.revenue_split
 // =============================================================================
 

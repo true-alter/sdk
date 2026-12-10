@@ -8,7 +8,7 @@
  * been pre-registered via `POST /api/v1/agents/keys`.
  *
  * This module produces the header. The wire-format contract MUST
- * match ~Alter's server-side per-invocation signature verifier
+ * match ~alter's server-side per-invocation signature verifier
  * byte-for-byte: particularly the canonical JSON encoding of
  * `tool_args` and the header + claim shape.
  */

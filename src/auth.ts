@@ -1,5 +1,5 @@
 /**
- * Ed25519 keypair management for ~Alter Identity.
+ * Ed25519 keypair management for ~alter Identity.
  *
  * Uses @noble/ed25519: pure JavaScript, no native addons, runs in
  * Node 18+, Deno, Bun, Cloudflare Workers and the browser.
@@ -27,7 +27,7 @@ export interface Ed25519Keypair {
 }
 
 export interface ApiKeyConfig {
-  /** Opaque API key issued by ~Alter. Begins with `ak_`. */
+  /** Opaque API key issued by ~alter. Begins with `ak_`. */
   key: string;
   /** Optional `~handle` the key is bound to. */
   handle?: string;
@@ -94,7 +94,7 @@ export async function verify(
 
 /**
  * Encode a 32-byte public key as the `ed25519:<base64url>` form used by
- * ~Alter's `.well-known/alter.json` discovery anchor.
+ * ~alter's `.well-known/alter.json` discovery anchor.
  */
 export function encodeDid(publicKey: Uint8Array | string): string {
   const bytes = typeof publicKey === 'string' ? hexToBytes(publicKey) : publicKey;
@@ -102,7 +102,7 @@ export function encodeDid(publicKey: Uint8Array | string): string {
 }
 
 /**
- * Decode a `did:key` style identifier or the ~Alter `ed25519:` form back
+ * Decode a `did:key` style identifier or the ~alter `ed25519:` form back
  * into raw bytes. Throws if the encoding is unrecognised.
  */
 export function decodeDid(did: string): Uint8Array {

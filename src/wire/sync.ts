@@ -25,7 +25,7 @@ const SYNC_PREFIXES = [
   // Dropbox standard + enterprise mounts.
   'Dropbox',
   'Dropbox (',
-  // Google Drive (~Alter does not integrate with Google; still refuse).
+  // Google Drive (~alter does not integrate with Google; still refuse).
   'Google Drive',
   'GoogleDrive',
   'CloudStorage/GoogleDrive',

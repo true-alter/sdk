@@ -4,7 +4,7 @@
  * The MCP spec (revision 2025-11-25) defines a request/response protocol
  * over HTTP POST with optional `Mcp-Session-Id` correlation. This module
  * is the thin transport: see {@link AlterClient} for the typed wrapper
- * around ~Alter's tool surface.
+ * around ~alter's tool surface.
  *
  * Pure native `fetch()`: no axios, no node-fetch, no ws.
  */
@@ -60,7 +60,7 @@ export interface MCPClientOptions {
    * sits behind an edge gate that requires its own credentials:
    * e.g. Cloudflare Access service tokens (`CF-Access-Client-Id` +
    * `CF-Access-Client-Secret`). Protocol-level headers (`Content-Type`,
-   * `Accept`) and ~Alter-internal headers (`X-ALTER-API-Key`,
+   * `Accept`) and ~alter's own headers (`X-ALTER-API-Key`,
    * `Mcp-Session-Id`, `Mcp-Invocation-Signature`) always win over
    * collisions here.
    */

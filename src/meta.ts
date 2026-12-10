@@ -12,4 +12,4 @@ export const SDK_NAME = '@truealter/sdk';
 // (ts-node, vitest against source) and is kept in lockstep with package.json.
 declare const __SDK_VERSION__: string;
 export const SDK_VERSION =
-  typeof __SDK_VERSION__ !== 'undefined' ? __SDK_VERSION__ : '0.5.16';
+  typeof __SDK_VERSION__ !== 'undefined' ? __SDK_VERSION__ : '0.5.17';

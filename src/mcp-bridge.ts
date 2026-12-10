@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // ALTER-ARCHIVED: superseded-by=bin/mcp-bridge.ts | date=2026-06-11 | status=retained-not-deleted | note=dead-at-runtime; CLI findBridge resolves dist/bin/mcp-bridge.js; runtime env-signing lives in bin/mcp-bridge.ts
 /**
- * ~Alter MCP stdio bridge: translates stdio JSON-RPC to the ~Alter HTTP
+ * ~alter MCP stdio bridge: translates stdio JSON-RPC to the ~alter HTTP
  * MCP endpoint with full auth header injection.
  *
- * Reads credentials from the canonical ~Alter config paths:
+ * Reads credentials from the canonical ~alter config paths:
  *   - ~/.config/alter/session.json  -> member_api_key, jwt
  *   - ~/.config/alter/cf-access.env -> CF Access service token (pre-public)
  *
@@ -87,7 +87,7 @@ function versionHash(): string {
 // is keyed off the member API key + signing key: NOT the access JWT: so a
 // returning member keeps working until the API key itself expires, even after
 // the short-lived access/refresh tokens lapse. The envelope contract mirrors
-// ~Alter's server-side per-invocation signature verifier and src/signing.ts
+// ~alter's server-side per-invocation signature verifier and src/signing.ts
 // exactly.
 
 function b64url(buf: Buffer): string {

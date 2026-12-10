@@ -2,14 +2,14 @@
  * Claude Code MCP bridge adapter.
  *
  * Claude Code's HTTP MCP transport requires StreamableHTTP (GET+SSE),
- * which the ~Alter Cloudflare Worker endpoint does not support (POST
+ * which the ~alter Cloudflare Worker endpoint does not support (POST
  * only). Every other MCP client that needs stdio already has a bridge
  * (see claude-desktop.ts). This adapter generates the stdio config
  * shape for Claude Code using the same `alter mcp-bridge` command.
  *
  * The bridge reads session.json for auth + cf-access.env for the
  * Cloudflare Access gate, so credentials never land in the Claude Code
- * config file: they stay in the user-private ~Alter config directory.
+ * config file: they stay in the user-private ~alter config directory.
  */
 
 import { join } from 'node:path';
@@ -23,7 +23,7 @@ import { platform } from 'node:os';
  *   1. CLI launcher: `alter mcp-bridge` (or `alter.cmd mcp-bridge` on
  *      Windows). Preferred because the launcher can inject the keychain
  *      signing key via ALTER_SIGNING_KEY + ALTER_SIGNING_KID into the
- *      child process environment. Requires the ~Alter CLI to be installed.
+ *      child process environment. Requires the ~alter CLI to be installed.
  *   2. Direct dist bridge: `node dist/mcp-bridge.js`. Used only when the
  *      `alter` binary cannot be resolved on PATH. This path cannot inject
  *      keychain keys, so invocation signing is degraded.
@@ -44,7 +44,7 @@ export function resolveBridgePath(): { command: string; args: string[] } | null 
     // npm on Windows installs a .cmd shim alongside the .js entry point.
     // Prefer .cmd so the shell can locate it on PATH without a .exe search.
     // existsSync cannot resolve PATH-relative names, so we rely on the
-    // convention: if the ~Alter CLI is installed globally on Windows, alter.cmd
+    // convention: if the ~alter CLI is installed globally on Windows, alter.cmd
     // is present on PATH. We do a cheap which-style check via the env PATH.
     const pathDirs = (process.env.PATH ?? '').split(';');
     const cmdFound = pathDirs.some((dir) => {

@@ -309,15 +309,15 @@ export interface SplitResult {
 /**
  * Compute the canonical revenue split.
  *
- * The split is 75 / 5 / 15 / 5, member / facilitator / ~Alter /
- * cooperative, and the settlement contract enforces the same four
+ * The split is 75 / 15 / 5 / 5, member / ~alter / facilitator /
+ * treasury, and the settlement contract enforces the same four
  * constants on chain.
  *
  * This is the ONLY split. There is no fifth party and no conditional
  * variant. A collective that facilitates a query about someone else
  * occupies the FACILITATOR slot and earns the standard 5% facilitator
  * share by virtue of being the facilitator; it never takes a separate
- * slice and never reduces ~Alter's 15%.
+ * slice and never reduces True Alter's 15%.
  *
  * A flow with no member has no payee for the member share, so the
  * 7500 bps nominally earmarked for the member is flagged in `notes[]`

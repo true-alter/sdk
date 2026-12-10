@@ -84,7 +84,7 @@ response preview, and the canonical split.
 |---------|-------------------|
 | **Identity trailers** | Every signed receipt carries `Acted-By` and `Drafted-With`. `Acted-By` names the handle accountable for the call and `Drafted-With` names the instrument that produced it. The two are never collapsed. One is answerable, the other is used. |
 | **The Accord envelope** | `accord.json` is the JSON mirror of the normative CBOR/COSE form. Both parties Ed25519-sign the canonical serialisation before any priced traffic moves. |
-| **The split** | 75 / 5 / 15 / 5, member / facilitator / ~alter / cooperative, in basis points on every receipt. There is no fifth party and no conditional variant. A collective that facilitates a query about someone else occupies the facilitator slot and earns the standard 5%; it never takes a separate slice and never reduces ~alter's share. `shared.ts:computeSplit()` is the whole of the arithmetic. |
+| **The split** | 75 / 15 / 5 / 5, member / ~alter / facilitator / treasury, in basis points on every receipt. There is no fifth party and no conditional variant. A collective that facilitates a query about someone else occupies the facilitator slot and earns the standard 5%; it never takes a separate slice and never reduces ~alter's share. `shared.ts:computeSplit()` is the whole of the arithmetic. |
 | **The member share, with no member** | This flow reads nobody's identity, so the member share has no payee. The example leaves it unallocated and records that in `notes[]` on the receipt rather than silently reassigning it. |
 
 ## Security considerations

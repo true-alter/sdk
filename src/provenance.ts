@@ -83,12 +83,15 @@ export const DEFAULT_VERIFY_AT_ALLOWLIST: readonly string[] = Object.freeze([
 ]);
 
 /**
- * The `iss` claim that ~Alter's platform signs into every provenance token.
+ * The `iss` claim that ~alter's platform signs into every provenance token.
  * Verifiers check `payload.iss` against this constant (or the caller-supplied
  * `expectedIss` override) to prevent cross-identity substitution: IaI clause
  * #2 (provenance).
  */
-export const ALTER_PLATFORM_ISS = 'did:alter:platform';
+export const ALTER_PLATFORM_ISS = 'did:alter:%7Ealter';
+
+/** The issuer string written before the handle form. Verified, never minted. */
+export const ALTER_PLATFORM_ISS_LEGACY = 'did:alter:platform';
 
 export interface VerifyProvenanceOptions {
   /**
@@ -101,7 +104,7 @@ export interface VerifyProvenanceOptions {
   /**
    * Hostnames that are trusted when resolving `envelope.verify_at`.
    * Defaults to {@link DEFAULT_VERIFY_AT_ALLOWLIST}. Passing a list
-   * here *replaces* the default: include the ~Alter canonicals if you
+   * here *replaces* the default: include the ~alter canonicals if you
    * still want them accepted.
    */
   verifyAtAllowlist?: readonly string[];
@@ -109,7 +112,7 @@ export interface VerifyProvenanceOptions {
   now?: number;
   /**
    * Expected `iss` claim. Defaults to {@link ALTER_PLATFORM_ISS}
-   * (`"did:alter:platform"`). Pass an explicit value only when verifying
+   * (`"did:alter:%7Ealter"`; the retired `did:alter:platform` also verifies). Pass an explicit value only when verifying
    * tokens minted by a non-platform issuer (e.g. a test fixture or a
    * whitelabelled deployment). An empty string disables the check: not
    * recommended for production use.
@@ -125,7 +128,7 @@ export interface VerifyProvenanceOptions {
 }
 
 /**
- * Verify a provenance JWS token against ~Alter's published JWKS.
+ * Verify a provenance JWS token against ~alter's published JWKS.
  *
  * Pass either a {@link ProvenanceEnvelope} (the value of `_meta.provenance`)
  * or the bare JWS string. The function fetches the JWKS lazily, caches it
@@ -245,7 +248,15 @@ export async function verifyProvenance(
   // override via `opts.expectedIss` for non-platform issuers.
   // An explicit empty string opts out of the check (test fixtures only).
   const expectedIss = opts.expectedIss !== undefined ? opts.expectedIss : ALTER_PLATFORM_ISS;
-  if (expectedIss !== '' && payload.iss !== expectedIss) {
+  // The platform issuer is ~alter's handle DID (%7E canonical, ~ accepted on
+  // input) and, for tokens minted before the handle form, the retired
+  // `did:alter:platform`. Both verify when the default issuer is expected.
+  const issOk =
+    expectedIss === '' ||
+    payload.iss === expectedIss ||
+    (expectedIss === ALTER_PLATFORM_ISS &&
+      (payload.iss === ALTER_PLATFORM_ISS_LEGACY || payload.iss === 'did:alter:~alter'));
+  if (!issOk) {
     return {
       valid: false,
       reason: `iss mismatch: expected "${expectedIss}", got "${payload.iss}"`,
@@ -459,7 +470,7 @@ export async function verifyToolSignatures(
 }
 
 /**
- * Fetch the ~Alter public key set. Cached in-process for five minutes.
+ * Fetch the ~alter public key set. Cached in-process for five minutes.
  */
 export async function fetchPublicKeys(jwksUrl: string, fetchImpl: typeof fetch = fetch): Promise<JwksDocument> {
   return fetchJwks(jwksUrl, fetchImpl);
@@ -550,7 +561,7 @@ function jwksCacheKey(url: string): string {
  * JWKS URL, enforcing scheme + hostname allowlisting.
  *
  * - Relative paths (`/…` or `foo/bar`) resolve against `api.truealter.com`
- *   over https: the canonical ~Alter JWKS host.
+ *   over https: the canonical ~alter JWKS host.
  * - Absolute URLs must use `https:` (plaintext `http:` is rejected
  *   unconditionally) and the hostname must be a case-insensitive exact
  *   match against `allowlist`.
@@ -573,7 +584,7 @@ export function resolveVerifyAt(
     throw new Error(`http: scheme is not permitted (got ${verifyAt})`);
   }
 
-  // Relative path -> resolve against the canonical ~Alter API host.
+  // Relative path -> resolve against the canonical ~alter API host.
   if (!/^https:\/\//i.test(verifyAt)) {
     if (verifyAt.includes('://')) {
       throw new Error(`unsupported scheme in verify_at: ${verifyAt}`);

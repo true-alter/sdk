@@ -174,7 +174,7 @@ export class X402Client {
 
   /**
    * Build the `_payment` argument that gets attached to retried tool calls.
-   * Mirrors the shape the ~Alter server expects.
+   * Mirrors the shape the ~alter server expects.
    */
   static buildPaymentArg(settlement: X402Settlement): Record<string, string> {
     return {
