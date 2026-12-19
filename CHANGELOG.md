@@ -12,7 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`X402Client` pays nothing until `maxPerQuery` is set.** A client with a signer and no cap now refuses every quote before the signer is called. Earlier releases paid whatever amount a server named when no cap was set. A client built without `maxPerQuery` needs it added, set to the most one query may cost. A `maxPerQuery` that isn't a plain decimal amount such as `"0.50"` is refused when the client is built.
 - **A quote with no amount or no recipient is refused.** `X402Client.authorise` refuses a quote whose amount is missing, empty, zero or not a plain decimal (so `"0x10"` and `"1e3"` are refused), and a quote that names no recipient. Earlier releases read a missing amount as 0, which passed the cap, and handed an empty recipient to the signer. `parsePaymentHeader` now leaves a missing amount empty, and `MCPClient` no longer fills in amount 0 when it can't read a 402's quote. `MCPClient` also reads a quote sent as the whole 402 body.
 
-The recipient allowlist stays opt-in, with the warning the constructor already gives. Both changes come from an independent conformance run on 0.5.16 by Ryan Gillespie of x402-conformance.
+The recipient allowlist stays opt-in, with the warning the constructor already gives. Both changes come from an independent conformance run on 0.5.16.
 
 ## [0.5.18] - 2026-12-11
 
