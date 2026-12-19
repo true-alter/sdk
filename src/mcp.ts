@@ -92,19 +92,31 @@ export interface MCPCallOptions {
   noPaymentRetry?: boolean;
 }
 
+/**
+ * The signature fields ~alter serves on each tool's own `_meta` in
+ * `tools/list`. They are present only on tools the caller can invoke;
+ * an anonymous caller and a locked tool get none.
+ */
+export interface MCPToolSignatureMeta {
+  /** JWS over `{tool, schema_hash, definition_hash, iat, type}`. */
+  schema_signature?: string | null;
+  /** SHA-256 over the tool's inputSchema. */
+  schema_hash?: string;
+  /** SHA-256 over name, description, inputSchema and annotations. */
+  definition_hash?: string;
+}
+
 export interface MCPToolDefinition {
   name: string;
   description?: string;
   inputSchema?: unknown;
-  _meta?: Record<string, unknown>;
+  annotations?: Record<string, unknown>;
+  _meta?: MCPToolSignatureMeta & Record<string, unknown>;
 }
 
 export interface MCPListToolsResult {
   tools: MCPToolDefinition[];
-  _meta?: {
-    signatures?: Record<string, { schema_hash: string; signature?: string | null; kid?: string | null }>;
-    [extra: string]: unknown;
-  };
+  _meta?: Record<string, unknown>;
 }
 
 export interface MCPContentBlock {
@@ -573,17 +585,23 @@ export class MCPClient {
       if (parsed) return parsed;
     }
     try {
-      const body = (await resp.json()) as { envelope?: PaymentEnvelope; payment?: PaymentEnvelope };
+      const body = (await resp.json()) as
+        | ({ envelope?: PaymentEnvelope; payment?: PaymentEnvelope } & Partial<PaymentEnvelope>)
+        | null;
       if (body?.envelope) return body.envelope;
       if (body?.payment) return body.payment;
+      if (body?.scheme === 'x402') return body as PaymentEnvelope;
     } catch {
       // fall through
     }
+    // No quote could be read. The amount and recipient stay empty so that
+    // X402Client.authorise refuses it; earlier releases filled in amount 0
+    // and passed that to the signer.
     return {
       scheme: 'x402',
       network: 'base',
       asset: 'USDC',
-      amount: '0',
+      amount: '',
       recipient: '',
       resource: '',
     };

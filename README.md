@@ -359,11 +359,29 @@ const result = await alter.getFullTraitVector({
 const check = await alter.verifyProvenance(result._meta?.provenance);
 if (!check.valid) throw new Error(`provenance failed: ${check.reason}`);
 
-// Verify that schema hashes published in tools/list._meta.signatures
-// match the local representation of each tool.
-const tools = await alter.mcp.listTools();
-const sigs = tools._meta?.signatures ?? {};
-const results = await alter.verifyToolSignatures(tools.tools, sigs);
+// Each tool you can call carries its own signature in its _meta, as
+// schema_signature (a JWS), schema_hash and definition_hash. A tool that
+// passes carries a signature from a key ~alter publishes over its name,
+// input schema and description.
+const { tools } = await alter.mcp.listTools();
+const signed = tools.filter((t) => t._meta?.schema_hash);
+const sigs = Object.fromEntries(
+  signed.map((t) => [
+    t.name,
+    {
+      schema_hash: t._meta?.schema_hash ?? "",
+      definition_hash: t._meta?.definition_hash ?? null,
+      signature: t._meta?.schema_signature ?? null,
+    },
+  ]),
+);
+const defs = signed.map(({ name, inputSchema, description, annotations }) => ({
+  name,
+  inputSchema,
+  description,
+  annotations,
+}));
+const results = await alter.verifyToolSignatures(defs, sigs);
 const tampered = results.filter((r) => !r.valid);
 if (tampered.length) throw new Error(`tampered tools: ${tampered.map((t) => t.tool).join(", ")}`);
 ```

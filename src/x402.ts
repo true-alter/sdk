@@ -64,6 +64,10 @@ export interface X402ClientOptions {
    * Maximum amount the client will spend per query, in the asset's display
    * unit (e.g. `"0.50"` for fifty cents USDC). Hard cap: quotes above this
    * are rejected even if a signer is configured.
+   *
+   * Required before anything is paid. A client with a signer and no cap
+   * refuses every quote before the signer is called. Without a cap the
+   * client would pay whatever amount a server names.
    */
   maxPerQuery?: string;
   /** Permitted networks. Defaults to `['base', 'base-sepolia']`. */
@@ -96,7 +100,16 @@ export class X402Client {
 
   constructor(opts: X402ClientOptions = {}) {
     this.signer = opts.signer;
-    this.maxPerQuery = opts.maxPerQuery !== undefined ? Number(opts.maxPerQuery) : undefined;
+    if (opts.maxPerQuery !== undefined) {
+      const cap = parseAmount(opts.maxPerQuery);
+      if (cap === undefined) {
+        throw new AlterError(
+          'PAYMENT_REQUIRED',
+          `maxPerQuery "${opts.maxPerQuery}" is not a decimal amount such as "0.50"`,
+        );
+      }
+      this.maxPerQuery = cap;
+    }
     this.networks = new Set(opts.networks ?? ['base', 'base-sepolia']);
     this.assets = new Set(opts.assets ?? ['USDC']);
     if (opts.recipientAllowlist !== undefined) {
@@ -138,17 +151,27 @@ export class X402Client {
     if (!this.assets.has(envelope.asset)) {
       throw new AlterError('PAYMENT_REQUIRED', `asset ${envelope.asset} not permitted by client policy`);
     }
-    if (this.maxPerQuery !== undefined) {
-      // sdk/M-4 pentest 2026-04-17: `Number("NaN") > X` is always `false`,
-      // so a server-controlled non-numeric `amount` silently bypasses the
-      // cap. Require a finite, non-negative number before comparison.
-      const amt = Number(envelope.amount);
-      if (!Number.isFinite(amt) || amt < 0 || amt > this.maxPerQuery) {
-        throw new AlterError(
-          'PAYMENT_REQUIRED',
-          `quote ${envelope.amount} ${envelope.asset} exceeds maxPerQuery ${this.maxPerQuery}`,
-        );
-      }
+    // A quote with no amount or no recipient is refused, never filled in.
+    // Earlier releases let a missing amount through as 0 (it then passed
+    // the cap) and handed an empty recipient to the signer. The amount must
+    // be a plain positive decimal: `Number()` would also accept "", "0x10"
+    // and "1e3", and `Number("NaN") > cap` is always false (sdk/M-4,
+    // 2026-04-17), so it is never used to read a server-controlled amount.
+    const amt = parseAmount(envelope.amount);
+    if (amt === undefined || amt <= 0) {
+      throw new AlterError(
+        'PAYMENT_REQUIRED',
+        `quote amount "${envelope.amount ?? ''}" is missing or not a positive decimal amount`,
+      );
+    }
+    if (typeof envelope.recipient !== 'string' || envelope.recipient.trim() === '') {
+      throw new AlterError('PAYMENT_REQUIRED', 'quote names no recipient');
+    }
+    if (this.maxPerQuery !== undefined && amt > this.maxPerQuery) {
+      throw new AlterError(
+        'PAYMENT_REQUIRED',
+        `quote ${envelope.amount} ${envelope.asset} exceeds maxPerQuery ${this.maxPerQuery}`,
+      );
     }
     // Validate recipient against the known-address allowlist to prevent a
     // hostile MCP server from redirecting settlement funds to an
@@ -169,6 +192,12 @@ export class X402Client {
       // No signer: re-raise so the caller can handle settlement themselves.
       throw new AlterPaymentRequired(envelope.resource ?? 'unknown', envelope);
     }
+    if (this.maxPerQuery === undefined) {
+      throw new AlterError(
+        'PAYMENT_REQUIRED',
+        'X402Client has a signer but no maxPerQuery, so nothing is paid. Set maxPerQuery to the most one query may cost.',
+      );
+    }
     return this.signer.settle(envelope);
   }
 
@@ -185,6 +214,15 @@ export class X402Client {
       reference: settlement.reference,
     };
   }
+}
+
+const DECIMAL_AMOUNT = /^\d+(\.\d+)?$/;
+
+/** A plain non-negative decimal such as "0.50", or undefined for anything else. */
+function parseAmount(value: unknown): number | undefined {
+  if (typeof value !== 'string' || !DECIMAL_AMOUNT.test(value.trim())) return undefined;
+  const n = Number(value.trim());
+  return Number.isFinite(n) ? n : undefined;
 }
 
 /**
@@ -209,7 +247,8 @@ export function parsePaymentHeader(header: string): PaymentEnvelope | null {
     scheme: 'x402',
     network: out.network || 'base',
     asset: out.asset || 'USDC',
-    amount: out.amount || '0',
+    // Left empty when absent, so authorise() refuses it rather than paying 0.
+    amount: out.amount ?? '',
     recipient: out.recipient || '',
     resource: out.resource || '',
     expires_at: out.expires_at,

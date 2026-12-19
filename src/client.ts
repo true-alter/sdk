@@ -23,6 +23,8 @@ import {
   type ProvenanceVerification,
   type SignedToolDefinition,
   type ToolSignatureMap,
+  type ToolSignatureResult,
+  type VerifyToolSignaturesOptions,
 } from './provenance.js';
 import { X402Client } from './x402.js';
 import type {
@@ -504,15 +506,26 @@ export class AlterClient {
   }
 
   /**
-   * Verify the schema hashes embedded in `tools/list._meta.signatures`
-   * against the local representation of each tool definition. Useful
-   * for guarding against in-flight tampering of tool schemas.
+   * Verify each tool's signature against the local representation of the
+   * tool. ~Alter serves the signature on each tool's own `_meta` in
+   * `tools/list`, as `schema_signature` (a JWS), `schema_hash` and
+   * `definition_hash`; build the {@link ToolSignatureMap} from those fields,
+   * keyed by tool name. Useful for guarding against in-flight tampering of
+   * tool definitions.
+   *
+   * The key set is fetched from `opts.jwksUrl`, else the `jwksUrl` the client
+   * was built with, else ~alter's published key set. A tool served with a
+   * hash but no signature passes with `warn_no_signature: true`.
    */
   async verifyToolSignatures(
     tools: SignedToolDefinition[],
     signatures: ToolSignatureMap,
-  ): Promise<{ tool: string; valid: boolean; reason?: string }[]> {
-    return verifyToolSignatures(tools, signatures);
+    opts: VerifyToolSignaturesOptions = {},
+  ): Promise<ToolSignatureResult[]> {
+    return verifyToolSignatures(tools, signatures, {
+      jwksUrl: opts.jwksUrl ?? this.options.jwksUrl,
+      fetch: opts.fetch ?? this.options.fetch,
+    });
   }
 
   /**

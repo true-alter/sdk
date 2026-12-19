@@ -1,0 +1,87 @@
+{
+  "name": "acts-for-answer-v1",
+  "note": "Signed acts-for answers for the receiving-end check. Every field of an answer except digest, signature, key_id and identity_log_id is signed: canonical JSON of those fields, sha256, then Ed25519 over the domain tag followed by the raw 32-byte digest. The key is a fixed test key; key_set is what /.well-known/alter-keys.json would serve for it. later_signed_field shows an answer carrying a signed field this version does not name, which still verifies.",
+  "domain_tag": "alter-acts-for-verdict-v1:",
+  "key_set": {
+    "keys": [
+      {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "x": "wVmudIDW4xkOrKcAmKAUqVx-JJFZtYGFpyXYhypNBOU",
+        "kid": "b205d9e1",
+        "use": "sig",
+        "alg": "EdDSA"
+      }
+    ]
+  },
+  "answers": {
+    "covered": {
+      "jti": "6f1c1f4e-2c58-4d2b-9a77-0b1e3f0c9a01",
+      "agent_handle": "~sam-helpdesk",
+      "principal_handle": "~acme",
+      "resource_class": "support.remote_session",
+      "covered": true,
+      "valid_until": "2026-12-11T11:00:00+00:00",
+      "resolved_at": "2026-12-10T11:00:00.123456+00:00",
+      "digest": "sha256:f2fde5600bd46026735fb8779dedbf2c2e395c2c64d50de67e6c23fa83079be5",
+      "signature": "a7ee89dc9c06226573b2aa0bd7f34cacf676c4eebd5a17a5beb366fd81717d2ccca8914802c7232664b0ef01c78be78d7bc52a3b3cc138bb92c9a16e4d700407",
+      "key_id": "b205d9e1",
+      "identity_log_id": "00000000-0000-4000-8000-000000000001"
+    },
+    "not_covered": {
+      "jti": "6f1c1f4e-2c58-4d2b-9a77-0b1e3f0c9a02",
+      "agent_handle": "~sam-helpdesk",
+      "principal_handle": "~acme",
+      "resource_class": "support.remote_session",
+      "covered": false,
+      "valid_until": null,
+      "resolved_at": "2026-12-10T11:00:00.123456+00:00",
+      "digest": "sha256:89b85e6f01f7df0767c1287be5198b5ba396b06fda1658576a53bc4c95212c4c",
+      "signature": "f3cb2264c54d2c960c7a26d4ec7e8c9d5cf8f95b552879b2e5d2bc724c6481efe6207d6f2ed3dbb13fafa50828d7444daeb23429f83c5cab6250fbb96a780f08",
+      "key_id": "b205d9e1",
+      "identity_log_id": "00000000-0000-4000-8000-000000000001"
+    },
+    "no_resource_class": {
+      "jti": "6f1c1f4e-2c58-4d2b-9a77-0b1e3f0c9a03",
+      "agent_handle": "~sam-helpdesk",
+      "principal_handle": "~acme",
+      "resource_class": null,
+      "covered": true,
+      "valid_until": "2026-12-11T11:00:00+00:00",
+      "resolved_at": "2026-12-10T11:00:00.123456+00:00",
+      "digest": "sha256:4385c93beaf63d7e77bcd5c6d235f04fed8ebba8623371a46c2f2b85396fd88e",
+      "signature": "3636b2ab605ef3924ebd25e648e6fe373257cf0b7cfc16a234b9bfd8f8bc4d01ee531e24aff3a04562ed8001f0542b9bda2e04cb5f22a15a03328ce04d4a2d0e",
+      "key_id": "b205d9e1",
+      "identity_log_id": "00000000-0000-4000-8000-000000000001"
+    },
+    "one_call": {
+      "jti": "6f1c1f4e-2c58-4d2b-9a77-0b1e3f0c9a04",
+      "agent_handle": "~sam-helpdesk",
+      "principal_handle": "~acme",
+      "resource_class": "support.remote_session",
+      "covered": true,
+      "valid_until": null,
+      "resolved_at": "2026-12-10T11:00:00.123456+00:00",
+      "args_sha256": "sha256:066bb406df5fa5618a2ce1b78e4a20bac4d15edc296c91d319ea9babae8b4127",
+      "acted_at": "2026-12-10T10:59:30+00:00",
+      "digest": "sha256:745e39d6ebde5e44fd91d6b89ba95d381b6067585de044fe1403f63cf1cd99d7",
+      "signature": "d011bde6c66c3805da85faad2195374a1b35f5c07d09dae43d099fceef3d6d59e86ce62590ee68da816cfe324e819c81a0be2e360b46a6b589baeed1e23a2808",
+      "key_id": "b205d9e1",
+      "identity_log_id": "00000000-0000-4000-8000-000000000001"
+    },
+    "later_signed_field": {
+      "jti": "6f1c1f4e-2c58-4d2b-9a77-0b1e3f0c9a05",
+      "agent_handle": "~sam-helpdesk",
+      "principal_handle": "~acme",
+      "resource_class": "support.remote_session",
+      "covered": true,
+      "valid_until": "2026-12-11T11:00:00+00:00",
+      "resolved_at": "2026-12-10T11:00:00.123456+00:00",
+      "later_field": "carried",
+      "digest": "sha256:6ad513a433e3714a822c4dae6669cbcd13f8dfd8b82e60126267869857076ab8",
+      "signature": "7ce6f5cca098ba3eb2a33c165e620df77836946333ee79b2f9d871886fadd543434666199e35d825902e8f4278801261830609851a756d5c553c5603d1eaab0f",
+      "key_id": "b205d9e1",
+      "identity_log_id": "00000000-0000-4000-8000-000000000001"
+    }
+  }
+}

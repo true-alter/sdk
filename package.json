@@ -1,6 +1,6 @@
 {
   "name": "@truealter/sdk",
-  "version": "0.5.17",
+  "version": "0.6.0",
   "description": "~alter Identity SDK: verify a human is known, read inferred traits, register an agent identity, from any JavaScript or TypeScript environment",
   "license": "Apache-2.0",
   "author": "Alter Meridian Pty Ltd <hey@truealter.com>",

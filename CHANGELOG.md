@@ -5,6 +5,32 @@ All notable changes to `@truealter/sdk` (formerly `@alter/identity`, renamed 202
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.0] - 2026-12-19
+
+### Changed
+
+- **`X402Client` pays nothing until `maxPerQuery` is set.** A client with a signer and no cap now refuses every quote before the signer is called. Earlier releases paid whatever amount a server named when no cap was set. A client built without `maxPerQuery` needs it added, set to the most one query may cost. A `maxPerQuery` that isn't a plain decimal amount such as `"0.50"` is refused when the client is built.
+- **A quote with no amount or no recipient is refused.** `X402Client.authorise` refuses a quote whose amount is missing, empty, zero or not a plain decimal (so `"0x10"` and `"1e3"` are refused), and a quote that names no recipient. Earlier releases read a missing amount as 0, which passed the cap, and handed an empty recipient to the signer. `parsePaymentHeader` now leaves a missing amount empty, and `MCPClient` no longer fills in amount 0 when it can't read a 402's quote. `MCPClient` also reads a quote sent as the whole 402 body.
+
+The recipient allowlist stays opt-in, with the warning the constructor already gives. Both changes come from an independent conformance run on 0.5.16 by Ryan Gillespie of x402-conformance.
+
+## [0.5.18] - 2026-12-11
+
+### Fixed
+
+- **`verifyToolSignatures` now passes tools ~alter has signed.** It refused every signed ~alter tool, because it compared the whole signed payload to the tool's schema hash and accepted only ES256. It now reads the signed claims, checks that they are a tool attestation naming this tool, and checks that they carry the served schema hash and definition hash. When you pass a tool's served description it recomputes the definition hash itself and refuses a description changed after signing. It accepts ES256 or EdDSA, and only with a published key whose alg matches the token's. The README example now reads each tool's signature from that tool's own `_meta`, where ~alter serves it.
+- **`AlterClient.verifyToolSignatures` takes the same options as the standalone check.** It used to check every tool against ~alter's own key set and ignore the `jwksUrl` the client was built with. It now uses the `jwksUrl` you pass, then the client's, then ~alter's key set. It also uses the client's `fetch` when you pass none. Its result keeps `warn_no_signature` on a tool that passed on its hashes alone.
+- **The `tools/list` types match what ~alter serves.** `MCPListToolsResult` described a `_meta.signatures` map. The server never sent that map and the type no longer describes it. Each `MCPToolDefinition` now carries `annotations`, and its `_meta` types the signature fields as `MCPToolSignatureMeta`. `ToolSignatureResult` and `VerifyToolSignaturesOptions` are exported.
+
+### Changed
+
+- `verifyActsForAnswer` checks version 2 answers only (domain tag `alter-acts-for-verdict-v2:`), and refuses a version 1 answer. `opts.expect` is required and must name `agentHandle`, `principalHandle`, `audience` (your own ~handle, or `client:<id>`), the `nonce` you sent, and exactly one question: `resourceClass` (null allowed) for acting now, or `argsSha256` for one call already made. An answer about one call never passes as an answer about acting now. An answer about a valued act needs the same `amount` and `currency` in `expect`. An answer whose `presenter_proved` is false is refused unless you pass `allowUnprovedPresenter: true`. Refusals `expectation_incomplete` and `presenter_unproved` are new. `claimJti` now holds an answer for `maxAgeSeconds` plus 60 seconds. `vectors/acts-for-answer-v2.json` holds signed version 2 answers under a fixed test key.
+
+### Added
+
+- `verifyActsForAnswer(answer, opts)` checks an acts-for answer where it is relied on. ~alter's `query_acts_for` answers whether one ~handle may act for another on a given act, and signs that answer with Ed25519. Before this release nothing in the toolkit could check that signature. The check uses only the keys ~alter publishes and asks ~alter nothing. It refuses an answer changed after signing, an answer signed by a key that isn't published, a no, an answer about a different ~handle or act than the one you name in `expect`, an answer older than `maxAgeSeconds` (300 by default) and an answer whose grant has ended. Pass `claimJti` and a second use of the same answer is refused too. `memoryJtiClaim()` is a store for a single process. The claim runs last. An answer refused for any other reason is never used up. `ACTS_FOR_ANSWER_DOMAIN_TAG`, `ALTER_KEYS_URL` and the `ActsForAnswer`, `ActsForAnswerResult`, `ActsForExpectation`, `ActsForRefusal`, `AlterKeySet` and `VerifyActsForAnswerOptions` types are exported beside it. `vectors/acts-for-answer-v1.json` holds signed answers under a fixed test key. A checker in another language can test against the same bytes.
+- `verifyRolePass(pass, opts)` checks a full role pass offline. A member can ask ~alter for a short signed pass stating their own role in a collective, for a role the collective allows on a pass. The person contacted usually checks its short code on ~alter. That check also confirms the role is still held and warns when the collective's handle looks like an older one's. This function is the other route. It checks the full pass with only the keys ~alter publishes and asks ~alter nothing. It refuses a pass changed after signing, a pass signed by a key that isn't published, a pass about a different ~handle, collective or role than the one you name in `expect`, and a pass older than five minutes. `maxAgeSeconds` can shorten that age and never lengthen it. Pass `claimJti` and a second use of the same pass is refused too. The claim runs last. A pass refused for any other reason is never used up. A good result carries `checkedOnline: false`, because an offline check cannot see live standing or a lookalike collective. Show it as signed and recent, never as the online check's plain good. `decodeRolePass`, `ROLE_PASS_DOMAIN_TAG`, `ROLE_PASS_MAX_AGE_SECONDS` and the `RolePass`, `RolePassExpectation`, `RolePassRefusal`, `RolePassResult` and `VerifyRolePassOptions` types are exported beside it. `vectors/role-pass-v1.json` holds passes signed by ~alter's own signer under a fixed test key.
+
 ## [0.5.17] - 2026-12-04
 
 ### Changed

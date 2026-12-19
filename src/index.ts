@@ -31,6 +31,7 @@ export {
   type MCPListToolsResult,
   type MCPSigningOptions,
   type MCPToolDefinition,
+  type MCPToolSignatureMeta,
 } from './mcp.js';
 
 // ES256 per-invocation signing
@@ -90,7 +91,9 @@ export {
   type ProvenanceVerification,
   type SignedToolDefinition,
   type ToolSignatureMap,
+  type ToolSignatureResult,
   type VerifyProvenanceOptions,
+  type VerifyToolSignaturesOptions,
 } from './provenance.js';
 
 // x402
@@ -232,6 +235,33 @@ export type {
   ThemesLockV1,
 } from './themes.js';
 export { OSC8_ALLOWED_SCHEMES, THEME_LIMITS } from './themes.js';
+
+// Acts-for answers, checked at the receiving end
+export {
+  ACTS_FOR_ANSWER_DOMAIN_TAG,
+  ALTER_KEYS_URL,
+  memoryJtiClaim,
+  verifyActsForAnswer,
+  type ActsForAnswer,
+  type ActsForAnswerResult,
+  type ActsForExpectation,
+  type ActsForRefusal,
+  type AlterKeySet,
+  type VerifyActsForAnswerOptions,
+} from './acts-for-answer.js';
+
+// Role passes, checked offline from the full signed pass
+export {
+  ROLE_PASS_DOMAIN_TAG,
+  ROLE_PASS_MAX_AGE_SECONDS,
+  decodeRolePass,
+  verifyRolePass,
+  type RolePass,
+  type RolePassExpectation,
+  type RolePassRefusal,
+  type RolePassResult,
+  type VerifyRolePassOptions,
+} from './role-pass.js';
 
 // Package metadata
 export { SDK_NAME, SDK_VERSION } from './meta.js';

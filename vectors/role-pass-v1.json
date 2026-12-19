@@ -1,0 +1,53 @@
+{
+  "key_set": {
+    "keys": [
+      {
+        "alg": "EdDSA",
+        "crv": "Ed25519",
+        "kid": "5ce40fb1",
+        "kty": "OKP",
+        "use": "sig",
+        "x": "wrGxqcGTV-RrvEZXkIhlgfu5eA_brDVRHBoELa7fd7U"
+      }
+    ]
+  },
+  "note": "Signed by ~alter's role pass signer under a fixed test key; every vector checks out against that key.",
+  "passes": {
+    "built_in_role": {
+      "collective_handle": "~acme",
+      "digest": "sha256:05bb87152bd5a75fff039963e676bfd4f570a4f2be900aa6aebe4d98295a0b18",
+      "holder_handle": "~sam",
+      "jti": "0b6f3d2a-7c41-4e8f-9a10-5d2c7e9b1a02",
+      "key_id": "5ce40fb1",
+      "member_tag": "3f9c2a7d4b1e8f60a5c9d2e7b4f1a8c3",
+      "resolved_at": "2026-12-11T01:00:00.123456+00:00",
+      "role": "principal",
+      "signature": "1c2c218985a17b206b789e64d861f8cb775f121ff98ad4630cc895a6218c6c3c0669f3ec44356109faac88b41831f8965d4726d4327d66a9c9665625b2684903"
+    },
+    "good": {
+      "collective_handle": "~acme",
+      "digest": "sha256:a5660a16412c2bbbffb9a3c579a3ed64059b25e4692a05479580c53702d2b82e",
+      "holder_handle": "~sam",
+      "jti": "0b6f3d2a-7c41-4e8f-9a10-5d2c7e9b1a01",
+      "key_id": "5ce40fb1",
+      "member_tag": "3f9c2a7d4b1e8f60a5c9d2e7b4f1a8c3",
+      "resolved_at": "2026-12-11T01:00:00.123456+00:00",
+      "role": "it-support",
+      "signature": "9abed797e55ac9c7ec7539460383c68644d389d0626358080dce8da66446af0f0b3aec46477a091a869056877e4a26b0353fc048eecb755cb583333bed4e5502"
+    },
+    "unicode_role": {
+      "collective_handle": "~acme",
+      "digest": "sha256:eed67d3a2358c6c5480a257c937107cc9836d6909c98b7d5a818b33eeb6a4040",
+      "holder_handle": "~sam",
+      "jti": "0b6f3d2a-7c41-4e8f-9a10-5d2c7e9b1a03",
+      "key_id": "5ce40fb1",
+      "member_tag": "3f9c2a7d4b1e8f60a5c9d2e7b4f1a8c3",
+      "resolved_at": "2026-12-11T01:00:00.123456+00:00",
+      "role": "soporte técnico",
+      "signature": "3ddbf729295179604db6b5d4c08943d04f98033c8519fc2162034faef3c31b5fc392960255850a86d816da1908d3f332cc8d86653943feb0cb2b3b31e1ccbc0d"
+    }
+  },
+  "token": {
+    "good": "eyJjb2xsZWN0aXZlX2hhbmRsZSI6In5hY21lIiwiZGlnZXN0Ijoic2hhMjU2OmE1NjYwYTE2NDEyYzJiYmJmZmI5YTNjNTc5YTNlZDY0MDU5YjI1ZTQ2OTJhMDU0Nzk1ODBjNTM3MDJkMmI4MmUiLCJob2xkZXJfaGFuZGxlIjoifnNhbSIsImp0aSI6IjBiNmYzZDJhLTdjNDEtNGU4Zi05YTEwLTVkMmM3ZTliMWEwMSIsImtleV9pZCI6IjVjZTQwZmIxIiwibWVtYmVyX3RhZyI6IjNmOWMyYTdkNGIxZThmNjBhNWM5ZDJlN2I0ZjFhOGMzIiwicmVzb2x2ZWRfYXQiOiIyMDI2LTEyLTExVDAxOjAwOjAwLjEyMzQ1NiswMDowMCIsInJvbGUiOiJpdC1zdXBwb3J0Iiwic2lnbmF0dXJlIjoiOWFiZWQ3OTdlNTVhYzljN2VjNzUzOTQ2MDM4M2M2ODY0NGQzODlkMDYyNjM1ODA4MGRjZThkYTY2NDQ2YWYwZjBiM2FlYzQ2NDc3YTA5MWE4NjkwNTY4NzdlNGEyNmIwMzUzZmMwNDhlZWNiNzU1Y2I1ODMzMzNiZWQ0ZTU1MDIifQ"
+  }
+}
