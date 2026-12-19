@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="./docs/alter-mark.svg" alt="" height="96">
+<img src="https://raw.githubusercontent.com/true-alter/sdk/main/docs/alter-mark.svg" alt="" height="96">
 
 # ~alter SDK
 
-**Read identity from your own code with the person's consent and their cut.**
+**Read identity from your own code with the person's consent and their cut**
 
 [![npm](https://img.shields.io/npm/v/@truealter/sdk?label=%40truealter%2Fsdk&color=C9A84C&style=flat-square)](https://www.npmjs.com/package/@truealter/sdk)
 [![Node](https://img.shields.io/badge/node-%E2%89%A518-555?style=flat-square)](#install)
@@ -17,7 +17,7 @@
 
 ## What is ~alter?
 
-Most people who read about ~Alter are here about their own identity, and you are
+Most people who read about ~alter are here about their own identity, and you are
 not. You are building something that has to know who its users are, which makes
 you the party who asks, stores the answer, and carries it afterwards.
 
@@ -39,7 +39,7 @@ of them. A read that goes further is priced, and three quarters of what you pay
 for it reaches the person whose record was read. You are buying an answer for as
 long as you need it rather than taking custody of one.
 
-<details><summary><b>I want to know more</b></summary><br><p>Your friends do not know you from a login. Neither does your family, or the people you work with, or your sports team. They know who you are from how you have shown up, over years. You may look and sound nothing like you did ten years ago and it is still you.</p><p>Software still asks the narrow question. A password at the login screen. A token in the app. Each one checks whether this is the right person, right now, at this exact spot, and then looks away. Everything in between is invisible to it, and that is almost all of your life. The AI tools made it worse, because one of them writes in your name now, and when somebody asks who allowed it, there is no answer anywhere on this machine.</p><p><b>One name, and the record under it is yours.</b> <code>~yourname</code> works at every tool that speaks the protocol, so nothing is set up twice and there is no key to paste, at any point. What is in the record was read from what you did, not typed into a box by you or guessed at by a model. You can cut off access to any of it with one command. No form, no review.</p><p><b>Being read pays you.</b> Anyone can check for free that your handle exists. Reading further, past the fact of you, costs the reader money, that money goes to you, and you decide who gets to read what. Collectives hold a record on the same terms, because it is one record at every scale and the same form holds you, your team, and your country. A union, a club, a trade body, or a group of people who have never met can vouch for their own members and be read the same way you are.</p><p><b>Threads are how you get somewhere.</b> A thread is something you are working towards. You take one on yourself, or ~Alter plants one from what it can already see, or a collective confers one on you. What gets read is the trail you leave while you are doing it, never a certificate at the end.</p><p>All of that is the short version of an argument set out properly, in eight chapters at <a href="https://truealter.com/origin">truealter.com/origin</a>. Its seventy-six predictions were each written so the data could come back and say no. Five of them did, and those five are still published alongside the rest.</p></details>
+<details><summary><b>I want to know more</b></summary><br><p>Your friends do not know you from a login. Neither does your family, or the people you work with, or your sports team. They know who you are from how you have shown up, over years. You may look and sound nothing like you did ten years ago and it is still you.</p><p>Software still asks the narrow question. A password at the login screen. A token in the app. Each one checks whether this is the right person, right now, at this exact spot, and then looks away. Everything in between is invisible to it, and that is almost all of your life. The AI tools made it worse, because one of them writes in your name now, and when somebody asks who allowed it, there is no answer anywhere on this machine.</p><p><b>One name, and the record under it is yours.</b> <code>~yourname</code> works at every tool that speaks the protocol, so nothing is set up twice and there is no key to paste, at any point. What is in the record was read from what you did, not typed into a box by you or guessed at by a model. You can cut off access to any of it with one command. No form, no review.</p><p><b>Being read pays you.</b> Anyone can check for free that your handle exists. Reading further, past the fact of you, costs the reader money, that money goes to you, and you decide who gets to read what. Collectives hold a record on the same terms, because it is one record at every scale and the same form holds you, your team, and your country. A union, a club, a trade body, or a group of people who have never met can vouch for their own members and be read the same way you are.</p><p><b>Threads are how you get somewhere.</b> A thread is something you are working towards. You take one on yourself, or ~alter plants one from what it can already see, or a collective confers one on you. What gets read is the trail you leave while you are doing it, never a certificate at the end.</p><p>All of that is the short version of an argument set out properly, in eight chapters at <a href="https://truealter.com/origin">truealter.com/origin</a>. Its seventy-six predictions were each written so the data could come back and say no. Five of them did, and those five are still published alongside the rest.</p></details>
 
 <details><summary><b>I want to check it myself</b></summary>
 
@@ -60,7 +60,7 @@ rest of this from there.
 If I have a ~handle I will give it to you. If I do not and I decide I want
 one, set it up with me here.
 
-What I want to understand is what ~Alter is, how it applies to me, and what it
+What I want to understand is what ~alter is, how it applies to me, and what it
 means for everyone else. Find me somewhere in it, and not the version written
 for people who work in technology. Find the life nearest mine and walk me
 through it, including what it would cost me.
@@ -81,13 +81,13 @@ The front door is [`@truealter/cli`](https://www.npmjs.com/package/@truealter/cl
 which is how somebody gets a handle in the first place and which carries the MCP
 bridge. This package is what your application imports once they already have one.
 
-Underneath, it's a thin client over ~Alter's MCP server, speaking MCP spec
+Underneath, it's a thin client over ~alter's MCP server, speaking MCP spec
 `2025-11-25` over Streamable HTTP and JSON-RPC 2.0. It carries x402 settlement
 and ES256 provenance verification, it depends on `@noble/ed25519` and
 `@noble/hashes` and nothing else, and it ships both ESM and CJS.
 
-Forty-seven tools are publicly advertised, and thirty-eight of those sit on the
-free tier. Free is not the same as open. Twelve of the forty-seven answer a
+Forty-nine tools are publicly advertised, and thirty-nine of those sit on the
+free tier. Free is not the same as open. Twelve of the forty-nine answer a
 caller holding no credential at all, and everything that reads an identity wants
 a `~handle` first.
 
@@ -105,7 +105,7 @@ browsers, and it brings no wallet dependency of its own.
 
 <details><summary><h3>The stdio bridge in here, and why not to build on it</h3></summary>
 
-<p>This package also ships a stdio bridge at <code>bin/mcp-bridge.ts</code>, built to <code>dist/bin/mcp-bridge.js</code>, which the <code>alter</code> CLI launches by file path through its <code>mcp-bridge</code> subcommand. It is a dev and demo surface for dropping ~Alter into MCP hosts that speak stdio, and it handles the handshake, <code>tools/list</code> and free tool calls.</p><p>It does not carry ES256 per-invocation signing, so authenticated tools fail at the server edge when they are reached through it. Import the SDK directly and construct an <code>MCPClient</code> or <code>AlterClient</code> with the optional <code>signing</code> parameter instead. That path carries the provenance envelope end to end and is the one to build on. Bridge signing is planned.</p><p>There is no command-line binary in this package. The bridge entrypoint is not a published <code>bin</code>, and <code>alter --help</code> is the inline reference for the command line, which is distributed separately.</p></details>
+<p>This package also ships a stdio bridge at <code>bin/mcp-bridge.ts</code>, built to <code>dist/bin/mcp-bridge.js</code>, which the <code>alter</code> CLI launches by file path through its <code>mcp-bridge</code> subcommand. It is a dev and demo surface for dropping ~alter into MCP hosts that speak stdio, and it handles the handshake, <code>tools/list</code> and free tool calls.</p><p>It does not carry ES256 per-invocation signing, so authenticated tools fail at the server edge when they are reached through it. Import the SDK directly and construct an <code>MCPClient</code> or <code>AlterClient</code> with the optional <code>signing</code> parameter instead. That path carries the provenance envelope end to end and is the one to build on. Bridge signing is planned.</p><p>There is no command-line binary in this package. The bridge entrypoint is not a published <code>bin</code>, and <code>alter --help</code> is the inline reference for the command line, which is distributed separately.</p></details>
 
 ## From nothing to a paid read
 
@@ -123,9 +123,9 @@ const alter = new AlterClient();
 ```
 
 The default endpoint is `https://mcp.truealter.com/api/v1/mcp`. Every free tool
-answers an anonymous client, so that constructor is enough to start reading.
-Worked examples live on the [`export/main`](https://github.com/true-alter/sdk/tree/export/main/examples)
-branch.
+answers an anonymous client. The working example at
+[`examples/hello-agent/`](./examples/hello-agent/) connects with no credential
+at all.
 
 ### Before step two, mint a `~handle`
 
@@ -164,7 +164,7 @@ const matches = await alter.searchIdentities({
 Depth tells you how much of a record exists and which tiers are open to you.
 Trait search returns at most five results and no personally identifying data.
 
-### 4. Check that the answer really came from ~Alter
+### 4. Check that the answer really came from ~alter
 
 ```ts
 const check = await alter.verifyProvenance(result._meta?.provenance);
@@ -173,7 +173,7 @@ if (!check.valid) throw new Error(`provenance failed: ${check.reason}`);
 
 Every medium- and high-sensitivity response is signed with ES256. Verification
 is opt-in and offline against published keys, so an agent that forwards a
-result to another agent can be checked without anyone contacting ~Alter again.
+result to another agent can be checked without anyone contacting ~alter again.
 
 ### 5. Pay for a deeper read, and pay the person
 
@@ -295,7 +295,7 @@ const verifiedById = await alter.verify(
   },
 );
 
-// Reference data, the 12 ~Alter archetypes
+// Reference data, the 12 ~alter archetypes
 const archetypes = await alter.listArchetypes();
 
 // Identity depth and available tool tiers
@@ -359,14 +359,51 @@ const result = await alter.getFullTraitVector({
 const check = await alter.verifyProvenance(result._meta?.provenance);
 if (!check.valid) throw new Error(`provenance failed: ${check.reason}`);
 
-// Verify that schema hashes published in tools/list._meta.signatures
-// match the local representation of each tool.
-const tools = await alter.mcp.listTools();
-const sigs = tools._meta?.signatures ?? {};
-const results = await alter.verifyToolSignatures(tools.tools, sigs);
+// Each tool you can call carries its own signature in its _meta, as
+// schema_signature (a JWS), schema_hash and definition_hash. A tool that
+// passes carries a signature from a key ~alter publishes over its name,
+// input schema and description.
+const { tools } = await alter.mcp.listTools();
+const signed = tools.filter((t) => t._meta?.schema_hash);
+const sigs = Object.fromEntries(
+  signed.map((t) => [
+    t.name,
+    {
+      schema_hash: t._meta?.schema_hash ?? "",
+      definition_hash: t._meta?.definition_hash ?? null,
+      signature: t._meta?.schema_signature ?? null,
+    },
+  ]),
+);
+const defs = signed.map(({ name, inputSchema, description, annotations }) => ({
+  name,
+  inputSchema,
+  description,
+  annotations,
+}));
+const results = await alter.verifyToolSignatures(defs, sigs);
 const tampered = results.filter((r) => !r.valid);
 if (tampered.length) throw new Error(`tampered tools: ${tampered.map((t) => t.tool).join(", ")}`);
 ```
+
+#### Check a sign-in on your server
+
+The "Sign in with ~alter" button hands your page an ID token the page has read but not checked. Pass that token to `verifySignIn` on your server before you start a session or write anything for the person. It checks the signature against the keys ~alter publishes, then the issuer, your client id, the expiry, the issue time and the one-time value, and returns the claims only when every check holds. A token that fails any check throws `AlterAuthError`. A key fetch that fails throws `AlterNetworkError`.
+
+```ts
+import { verifySignIn } from "@truealter/sdk";
+
+// idToken came from your page; expectedNonce is the value your server set on the script tag.
+const claims = await verifySignIn(idToken, {
+  clientId: "your-client-id",
+  nonce: expectedNonce,
+});
+console.log(claims.sub); // the person who signed in
+```
+
+To have the one-time value checked, your server makes a fresh value for each page it serves and sets it on the sign-in script tag as `data-nonce`. It then passes the same value to `verifySignIn`. The value takes 16 to 256 letters, digits, dots, dashes, underscores or tildes, and the script ignores any other shape. A page with no server leaves `data-nonce` off, the script makes its own value, and your call leaves out `nonce`.
+
+The issuer and the key address are fixed inside the SDK and no option changes them. Keys are held for ten minutes. A token naming a key the SDK has not seen fetches the keys again, at most once a minute for that key and once every ten seconds in all.
 
 #### Discovery
 
@@ -418,7 +455,7 @@ Resulting `.mcp.json`:
     "alter": {
       "url": "https://mcp.truealter.com/api/v1/mcp",
       "transport": "streamable-http",
-      "description": "~Alter Identity - psychometric identity field for AI agents"
+      "description": "~alter Identity - psychometric identity field for AI agents"
     }
   }
 }
@@ -479,7 +516,7 @@ alter status               # show connection state and probe the endpoint
 2. Server replies `402 Payment Required` with a payment requirement (amount, recipient, asset, network).
 3. Client signs and broadcasts a USDC transfer on Base L2, attaches the proof, retries.
 4. Server validates the proof, executes the tool, signs the response with ES256, returns it.
-5. AlterRouter executes the split on-chain in the same transaction. The data subject receives Identity Income directly; ~Alter receives only its protocol cut. No custodian, no broker.
+5. AlterRouter executes the split on-chain in the same transaction. The data subject receives Identity Income directly; ~alter receives only its protocol cut. No custodian, no broker.
 
 The SDK handles steps 2-4 automatically when an `X402Client` with a configured `signer` is passed in.
 
@@ -558,7 +595,7 @@ import { AlterClient, DEFAULT_VERIFY_AT_ALLOWLIST } from "@truealter/sdk";
 
 const alter = new AlterClient({
   verifyAtAllowlist: [
-    ...DEFAULT_VERIFY_AT_ALLOWLIST,   // keep the ~Alter canonicals
+    ...DEFAULT_VERIFY_AT_ALLOWLIST,   // keep the ~alter canonicals
     "keys.myorg.example",              // plus your own JWKS host
   ],
 });
@@ -568,7 +605,7 @@ If you pin `jwksUrl` explicitly, the envelope's `verify_at` is ignored entirely 
 
 #### Why this matters
 
-Provenance verification is how Agent A trusts that data from Agent B truly came from ~Alter. If Agent B forwards a trait vector or belonging score, Agent A can replay the JWS against ~Alter's published keys and confirm, without contacting ~Alter again, that the payload is authentic, untampered, and was issued for the person Agent B claims it concerns. No shared secret, no trust in the intermediary, no out-of-band coordination.
+Provenance verification is how Agent A trusts that data from Agent B truly came from ~alter. If Agent B forwards a trait vector or Belonging Probability, Agent A can replay the JWS against ~alter's published keys and confirm, without contacting ~alter again, that the payload is authentic, untampered, and was issued for the person Agent B claims it concerns. No shared secret, no trust in the intermediary, no out-of-band coordination.
 
 This is what makes ~alter usable as identity infrastructure rather than just an API: signed claims propagate across agent networks the same way DKIM-signed mail propagates across SMTP relays.
 
@@ -580,7 +617,7 @@ This is what makes ~alter usable as identity infrastructure rather than just an 
 
 1. **DNS TXT**, query `_mcp.truealter.com` for a TXT record of the form `mcp=https://mcp.truealter.com;version=2025-11-25`. This is the fastest path and works without an HTTP round-trip.
 2. **`.well-known/mcp.json`**, fetch `https://truealter.com/.well-known/mcp.json` for the standard MCP server descriptor. This is the cross-vendor fallback.
-3. **`.well-known/alter.json`**, fetch `https://truealter.com/.well-known/alter.json` for the ~Alter-specific descriptor, including signing keys, x402 wallet address, supported tool tiers, and federation endpoints.
+3. **`.well-known/alter.json`**, fetch `https://truealter.com/.well-known/alter.json` for the ~alter-specific descriptor, including signing keys, x402 wallet address, supported tool tiers, and federation endpoints.
 
 ```ts
 import { discover } from "@truealter/sdk";
@@ -596,19 +633,22 @@ This draft is the author's Internet-Draft (not yet adopted by an IETF working gr
 
 </details>
 
-<details><summary><h3>The forty-seven tools</h3></summary>
+## Tools
+
+<details><summary><h3>The forty-eight tools</h3></summary>
 
 #### Free tools, L0, no payment
 
 | Name                            | Tier | Cost | Description |
 |---------------------------------|------|------|-------------|
-| `hello_agent`                   | L0   | free | First handshake with ~Alter, returning server version, authentication status, your trust tier, and available tool counts. |
-| `get_started`                   | L0   | free | Cold-start overview: what ~Alter is, how to authenticate, and which tool tiers are available to you. |
+| `hello_agent`                   | L0   | free | First handshake with ~alter, returning server version, authentication status, your trust tier, and available tool counts. |
+| `get_started`                   | L0   | free | Cold-start overview: what ~alter is, how to authenticate, and which tool tiers are available to you. |
 | `list_archetypes`               | L0   | free | Returns archetype reference data. |
 | `alter_resolve_handle`          | L0   | free | Resolve a `~handle` such as `~example` to its canonical form and kind. No auth required, the handle-wedge entry point. |
-| `verify_identity`               | L0   | free | Verify whether a person is registered with ~Alter and validate optional identity claims. |
-| `register_autonomous_challenge` | L0   | free | Issue a proof-of-work challenge to begin keyless self-registration as an owner-less ~Alter principal, with no human account needed. |
+| `verify_identity`               | L0   | free | Verify whether a person is registered with ~alter and validate optional identity claims. |
+| `register_autonomous_challenge` | L0   | free | Issue a proof-of-work challenge to begin keyless self-registration as an owner-less ~alter principal, with no human account needed. |
 | `register_autonomous`           | L0   | free | Complete keyless self-registration by submitting a solved proof-of-work challenge, minting an owner-less `~handle` and a one-time agent key. |
+| `invite_to_alter`               | L0   | free | Get a sign-up link for a person not yet on ~alter. They claim a `~handle` and confirm their email; identity is inferred from what they go on to do, never from a quiz. |
 | `alter_presence_read`           | L0   | free | Read whether a `~handle` is publicly open, the shop-front sign. Returns open or closed only; the closed reason is never disclosed. |
 | `alter_resolve_by_key`          | L0   | free | Resolve a paired third-party key (email or OAuth user-id) to its bound `~handle`, gated by the member's per-stream resolver opt-in. |
 | `get_engagement_level`          | L0   | free | Get a person's identity depth, meaning engagement level, data quality tier, and available query tiers. |
@@ -626,10 +666,10 @@ This draft is the author's Internet-Draft (not yet adopted by an IETF working gr
 | `list_offers`                   | L0   | free | List your own resting offers; a withdrawn offer never appears here. |
 | `get_offer`                     | L0   | free | Read one of your resting offers by id; a withdrawn offer returns not found, the same as one that never existed. |
 | `withdraw_offer`                | L0   | free | Withdraw one of your resting offers by id, stopping it from resting immediately rather than merely flagging it. |
-| `list_plugins`                  | L0   | free | Browse the published community plugin directory of third-party capabilities built on ~Alter, with an optional category filter. |
+| `list_plugins`                  | L0   | free | Browse the published community plugin directory of third-party capabilities built on ~alter, with an optional category filter. |
 | `submit_plugin`                 | L0   | free | File a plugin submission to the community directory for operator review, attributed to your own bound `~handle`. |
 | `get_identity_earnings`         | L0   | free | Get accrued Identity Income earnings for a person (75% of every x402 transaction goes to the data subject). |
-| `get_network_stats`             | L0   | free | Get aggregate ~Alter network statistics: total identities, verified profiles, query volume, active bots. |
+| `get_network_stats`             | L0   | free | Get aggregate ~alter network statistics: total identities, verified profiles, query volume, active bots. |
 | `get_identity_trust_score`      | L0   | free | Get the trust score for an identity based on query diversity (unique querying agents / total queries). |
 | `get_privacy_budget`            | L0   | free | Check privacy budget status for a person (24-hour rolling window: total budget, spent, remaining epsilon). |
 | `dispute_attestation`           | L0   | free | Record a dispute against a competence attestation; if disputes exceed corroborations, the attestation is flagged for review. |
@@ -703,7 +743,7 @@ for code.
 | **[homebrew-tap](https://github.com/true-alter/homebrew-tap)** | That command line, packaged for macOS and Linux. |
 | **[runtime](https://github.com/true-alter/runtime)** | The daemon that keeps your `~handle` known on your own machine. |
 | **sdk** | Reading identity from your own code. **You are here.** |
-| **[obsidian](https://github.com/true-alter/obsidian)** | ~Alter inside an Obsidian vault, on-device. |
+| **[obsidian](https://github.com/true-alter/obsidian)** | ~alter inside an Obsidian vault, on-device. |
 | **[mcp-ollama](https://github.com/true-alter/mcp-ollama)** | Local models, for work that should stay on the machine it runs on. |
 
 | Where to read more | |
@@ -713,10 +753,6 @@ for code.
 | Getting started | [truealter.com/build](https://truealter.com/build) |
 | What the tools do | [truealter.com/docs/mcp/tools](https://truealter.com/docs/mcp/tools) |
 | The open specifications | [the draft stack](https://datatracker.ietf.org/doc/search/?name=draft-morrison&activedrafts=on) |
-
-The source each release is built and published from sits on the
-[`export/main`](https://github.com/true-alter/sdk/tree/export/main) branch. This
-branch carries the documentation, the release workflow and the issue tracker.
 
 Bug reports and small patches are welcome, see
 [CONTRIBUTING.md](./CONTRIBUTING.md). Security reports go to
